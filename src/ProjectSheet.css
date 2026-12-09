@@ -195,12 +195,6 @@ body.sheet-open {
   object-fit: contain; /* ✅ IMPORTANT FIX (no cropping) */
 
   display: block;
-
-  transition: transform 0.5s ease;
-}
-
-.sheet-image-wrap:hover img {
-  transform: scale(1.02);
 }
 
 /* ── Sections ── */

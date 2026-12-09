@@ -4,14 +4,14 @@ import ScrollAnimation from "../animations/ScrollAnimation";
 function ProjectImage({ project, aspect = "aspect-[16/10]", className = "" }) {
   return (
     <div
-      className={`theme-border overflow-hidden rounded-xl border border-warm-border bg-ivory-surface ${className}`}
+      className={`theme-border theme-surface-alt overflow-hidden rounded-xl border border-warm-border bg-ivory-surface ${className}`}
     >
       <img
         src={project.image}
         alt={project.imageAlt}
         loading="lazy"
         decoding="async"
-        className={`w-full ${aspect} object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]`}
+        className={`w-full ${aspect} object-contain object-center`}
       />
     </div>
   );

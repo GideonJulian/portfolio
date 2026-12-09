@@ -96,7 +96,7 @@
 
 html {
   min-width: 320px;
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   overflow-x: clip;
 }
@@ -119,10 +119,6 @@ a {
 
 button {
   font: inherit;
-}
-
-section[id] {
-  scroll-margin-top: 5rem;
 }
 
 .nav-link {

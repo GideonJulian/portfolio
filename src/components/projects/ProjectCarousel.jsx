@@ -74,13 +74,13 @@ export default function ProjectCarousel({
             aria-roledescription="slide"
             className="theme-border theme-surface-alt flex w-[82vw] max-w-[320px] shrink-0 snap-start flex-col gap-4 rounded-xl border border-warm-border bg-ivory-surface p-4"
           >
-            <div className="theme-border overflow-hidden rounded-lg border border-warm-border">
+            <div className="theme-border theme-surface-alt overflow-hidden rounded-lg border border-warm-border bg-ivory-surface">
               <img
                 src={project.image}
                 alt={project.imageAlt}
                 loading="lazy"
                 decoding="async"
-                className="aspect-[16/10] w-full object-cover"
+                className="block aspect-[16/10] w-full object-contain object-center"
               />
             </div>
             <div className="flex items-center justify-between gap-4">

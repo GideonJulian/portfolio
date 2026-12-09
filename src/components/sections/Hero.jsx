@@ -7,6 +7,18 @@ const socialLinks = [
   { label: "LinkedIn", href: "https://linkedin.com/in/gideon-chinonso" },
 ];
 
+function entranceProps(shouldReduceMotion, delay, distance = 18) {
+  return {
+    initial: shouldReduceMotion ? false : { opacity: 0, y: distance },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: shouldReduceMotion ? 0 : 0.65,
+      delay: shouldReduceMotion ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  };
+}
+
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
@@ -43,9 +55,7 @@ export default function Hero() {
 
         <div className="grid grid-cols-1 items-center gap-y-6 pt-6 lg:grid-cols-12 lg:gap-y-12 lg:pt-14">
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.65 }}
+            {...entranceProps(shouldReduceMotion, 0)}
             className="order-1 flex flex-col lg:col-span-7 lg:row-start-1"
           >
             <div className="flex flex-col">
@@ -65,12 +75,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.7,
-              delay: shouldReduceMotion ? 0 : 0.12,
-            }}
+            {...entranceProps(shouldReduceMotion, 0.35, 12)}
             className="order-2 relative flex justify-center py-1 lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:justify-end lg:py-0"
           >
             <div className="relative ml-3 w-full max-w-[430px] lg:ml-0">
@@ -120,12 +125,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.65,
-              delay: shouldReduceMotion ? 0 : 0.08,
-            }}
+            {...entranceProps(shouldReduceMotion, 0.22)}
             className="order-3 flex max-w-[36rem] flex-col gap-3 lg:col-span-7 lg:row-start-2 lg:gap-4"
           >
             <p className="font-headline text-headline-lg-mobile text-pretty text-near-black theme-ink md:text-headline-md">
@@ -144,38 +144,31 @@ export default function Hero() {
             </p>
           </motion.div>
 
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.65,
-              delay: shouldReduceMotion ? 0 : 0.14,
-            }}
+          <div
             className="order-4 grid grid-cols-2 gap-3 lg:col-span-7 lg:row-start-3 lg:flex lg:flex-wrap lg:gap-4 lg:pt-2"
           >
-            <Button
-              href="#work"
-              className="w-full justify-center px-3.5 py-3.5 text-label-sm lg:w-auto lg:px-7 lg:text-label-lg"
-            >
-              <span className="lg:hidden">View Work</span>
-              <span className="hidden lg:inline">View Projects</span>
-            </Button>
-            <Button
-              href="#contact"
-              variant="outline"
-              className="w-full justify-center px-3.5 py-3.5 text-label-sm lg:w-auto lg:px-7 lg:text-label-lg"
-            >
-              Let&apos;s Talk
-            </Button>
-          </motion.div>
+            <motion.div {...entranceProps(shouldReduceMotion, 0.68)}>
+              <Button
+                href="#work"
+                className="w-full justify-center px-3.5 py-3.5 text-label-sm lg:w-auto lg:px-7 lg:text-label-lg"
+              >
+                <span className="lg:hidden">View Work</span>
+                <span className="hidden lg:inline">View Projects</span>
+              </Button>
+            </motion.div>
+            <motion.div {...entranceProps(shouldReduceMotion, 0.8)}>
+              <Button
+                href="#contact"
+                variant="outline"
+                className="w-full justify-center px-3.5 py-3.5 text-label-sm lg:w-auto lg:px-7 lg:text-label-lg"
+              >
+                Let&apos;s Talk
+              </Button>
+            </motion.div>
+          </div>
 
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.65,
-              delay: shouldReduceMotion ? 0 : 0.2,
-            }}
+            {...entranceProps(shouldReduceMotion, 0.88, 12)}
             className="theme-border order-5 flex flex-wrap items-center justify-between gap-5 border-t border-warm-border pt-3 lg:col-span-7 lg:row-start-4 lg:pt-6"
           >
             <nav
@@ -183,24 +176,30 @@ export default function Hero() {
               className="flex items-center gap-5 font-label text-label-sm text-near-black theme-ink lg:gap-6 lg:text-label-md"
             >
               {socialLinks.map((item) => (
-                <a
+                <motion.a
                   key={item.label}
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  {...entranceProps(
+                    shouldReduceMotion,
+                    item.label === "GitHub" ? 0.98 : 1.08,
+                    10,
+                  )}
                   className="nav-link transition-colors hover:text-orange-deep"
                 >
                   {item.label}
-                </a>
+                </motion.a>
               ))}
             </nav>
-            <a
+            <motion.a
+              {...entranceProps(shouldReduceMotion, 1.18, 10)}
               href="#about"
               className="theme-muted inline-flex items-center gap-1.5 font-label text-label-sm uppercase tracking-widest text-muted-light transition-colors duration-state-change hover:text-orange-deep"
             >
               <span>Scroll</span>
               <ArrowDown aria-hidden="true" size={15} />
-            </a>
+            </motion.a>
           </motion.div>
         </div>
       </div>
