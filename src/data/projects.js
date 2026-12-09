@@ -1,0 +1,65 @@
+export const projects = [
+  {
+    slug: "afrophuket",
+    number: "01",
+    name: "Afrophuket",
+    category: "Travel & Experiences",
+    description:
+      "A digital platform focused on African travel and experiences, built with editorial storytelling and intuitive itinerary discovery.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+    image: "/pro3.jpg",
+    imageAlt: "Koyo Foods website preview used as a temporary local image",
+    layout: "overlap",
+  },
+  {
+    slug: "luckywho",
+    number: "02",
+    name: "LuckyWho",
+    category: "Collaborative Software",
+    description:
+      "A collaborative software project developed with a team, centered on real-time shared workflows and responsive multi-user interfaces.",
+    technologies: ["React.js", "TypeScript", "Supabase"],
+    image: "/pro4.png",
+    imageAlt: "Collaborative software dashboard preview",
+    layout: "text-first",
+    github: "https://github.com/GideonJulian/",
+  },
+  {
+    slug: "sellza",
+    number: "03",
+    name: "Sellza",
+    category: "WhatsApp Commerce",
+    description:
+      "A WhatsApp-focused commerce platform for businesses to sell online—pairing clean storefront builders with frictionless chat-based checkout.",
+    technologies: ["Next.js", "Node.js", "MongoDB"],
+    image: "/pro1.jpg",
+    imageAlt: "Anon e-commerce storefront preview used as a temporary local image",
+    layout: "image-first",
+    github: "https://github.com/GideonJulian/",
+  },
+  {
+    slug: "veyra",
+    number: "04",
+    name: "Veyra",
+    category: "Fashion E-Commerce App",
+    description:
+      "A modern fashion e-commerce mobile application designed for tactile lookbook browsing, fluid gesture transitions, and effortless mobile checkout.",
+    technologies: ["React Native", "Expo", "Firebase"],
+    image: "/pro2.jpg",
+    imageAlt: "Artful Nest product storefront preview used as a temporary local image",
+    layout: "text-first-wide-image",
+  },
+  {
+    slug: "alphasync",
+    number: "05",
+    name: "AlphaSync",
+    category: "Copy-Trading SaaS",
+    description:
+      "A copy-trading SaaS platform engineered for clarity—making strategy discovery, risk allocation, and live performance tracking intuitive.",
+    technologies: ["React.js", "TypeScript", "Express.js"],
+    image: "/pro6.jpg",
+    imageAlt: "QFIsecure digital wallet preview used as a temporary local image",
+    layout: "feature",
+    github: "https://github.com/GideonJulian/",
+  },
+];
