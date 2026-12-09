@@ -16,13 +16,15 @@ export default function Contact() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-10">
         <ScrollAnimation
           as="div"
+          stagger={0.14}
           className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-6 lg:grid-cols-12 lg:gap-12"
         >
-          <span className="font-label text-label-sm uppercase tracking-widest text-soft-peach lg:col-span-8 lg:row-start-1">
+          <span data-scroll-item className="font-label text-label-sm uppercase tracking-widest text-soft-peach lg:col-span-8 lg:row-start-1">
             05 // Contact
           </span>
 
           <svg
+            data-scroll-item
             className="col-start-2 row-start-1 h-16 w-16 shrink-0 lg:col-span-4 lg:col-start-9 lg:row-span-5 lg:h-64 lg:w-64 lg:justify-self-end"
             viewBox="0 0 240 240"
             fill="none"
@@ -66,18 +68,18 @@ export default function Contact() {
             />
           </svg>
 
-          <h2 className="col-span-2 font-display text-display-xl-mobile text-warm-ivory lg:col-span-8 lg:row-start-2 lg:text-display-xl">
+          <h2 data-scroll-item className="col-span-2 font-display text-display-xl-mobile text-warm-ivory lg:col-span-8 lg:row-start-2 lg:text-display-xl">
             Got a project?
             <br />
             Let&apos;s build something.
           </h2>
 
-          <p className="col-span-2 max-w-[36rem] font-body text-body-md text-muted-dark text-pretty lg:col-span-8 lg:row-start-3 lg:text-body-lg">
+          <p data-scroll-item className="col-span-2 max-w-[36rem] font-body text-body-md text-muted-dark text-pretty lg:col-span-8 lg:row-start-3 lg:text-body-lg">
             I&apos;m always open to interesting products, collaborations, and
             opportunities to build meaningful digital experiences.
           </p>
 
-          <div className="col-span-2 flex flex-col gap-4 pt-2 lg:col-span-8 lg:row-start-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-6 lg:gap-y-4">
+          <div data-scroll-item className="col-span-2 flex flex-col gap-4 pt-2 lg:col-span-8 lg:row-start-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-6 lg:gap-y-4">
             <Button
               href={`mailto:${email}`}
               variant="contact"
@@ -95,6 +97,7 @@ export default function Contact() {
 
           <nav
             aria-label="Social links"
+            data-scroll-item
             className="col-span-2 flex items-center gap-6 pt-2 font-label text-label-md text-muted-dark lg:col-span-8 lg:row-start-5 lg:gap-8 lg:pt-4"
           >
             {socialLinks.map((item) => (

@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "../lib/animations";
 
-const defaultFrom = { autoAlpha: 0, y: 24 };
-const defaultTo = { autoAlpha: 1, y: 0, duration: 0.7, ease: "power2.out" };
+const defaultFrom = { autoAlpha: 0, y: 36 };
+const defaultTo = { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out" };
 
 export function useScrollAnimation(
   ref,
@@ -11,7 +11,9 @@ export function useScrollAnimation(
     from = defaultFrom,
     to = defaultTo,
     start = "top 85%",
-    once = true,
+    once = false,
+    stagger = 0,
+    delay = 0,
   } = {},
 ) {
   const shouldReduceMotion = useReducedMotion();
@@ -20,17 +22,26 @@ export function useScrollAnimation(
     const element = ref.current;
     if (shouldReduceMotion || !element) return;
 
+    const targets = stagger
+      ? element.querySelectorAll("[data-scroll-item]")
+      : element;
+    if (stagger && targets.length === 0) return;
+
     const context = gsap.context(() => {
-      gsap.fromTo(element, from, {
+      gsap.fromTo(targets, from, {
         ...to,
+        delay,
+        ...(stagger ? { stagger } : {}),
         scrollTrigger: {
           trigger: element,
           start,
-          toggleActions: once ? "play none none none" : "play none none reverse",
+          toggleActions: once
+            ? "play none none none"
+            : "play reverse play reverse",
         },
       });
     }, element);
 
     return () => context.revert();
-  }, [from, once, ref, shouldReduceMotion, start, to]);
+  }, [delay, from, once, ref, shouldReduceMotion, stagger, start, to]);
 }

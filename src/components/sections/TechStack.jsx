@@ -1,3 +1,5 @@
+import ScrollAnimation from "../animations/ScrollAnimation";
+
 function TechnologyIcon({ type, className }) {
   const sharedProps = {
     className: `h-5 w-5 shrink-0 lg:h-7 lg:w-7 ${className}`,
@@ -136,6 +138,16 @@ const backendTechnologies = [
   { name: "GitHub", type: "github", color: "text-warm-ivory" },
 ];
 
+const marqueeFromLeft = { autoAlpha: 0, x: -32, y: 20 };
+const marqueeFromRight = { autoAlpha: 0, x: 32, y: 20 };
+const marqueeTo = {
+  autoAlpha: 1,
+  x: 0,
+  y: 0,
+  duration: 1,
+  ease: "power3.out",
+};
+
 function MarqueeRow({ technologies, direction }) {
   const trackClass =
     direction === "left" ? "marquee-track-left" : "marquee-track-right";
@@ -181,8 +193,12 @@ export default function TechStack() {
       className="overflow-hidden rounded-t-2xl bg-near-black py-14 text-warm-ivory lg:py-24"
     >
       <div className="mx-auto mb-8 max-w-[1360px] px-5 lg:mb-12 lg:px-10">
-        <div className="grid grid-cols-1 items-end gap-2 border-b border-dark-border pb-6 lg:grid-cols-12 lg:gap-6 lg:pb-10">
-          <div className="flex flex-col gap-2 lg:col-span-7 lg:gap-3">
+        <ScrollAnimation
+          as="div"
+          stagger={0.14}
+          className="grid grid-cols-1 items-end gap-2 border-b border-dark-border pb-6 lg:grid-cols-12 lg:gap-6 lg:pb-10"
+        >
+          <div data-scroll-item className="flex flex-col gap-2 lg:col-span-7 lg:gap-3">
             <span className="font-label text-label-sm uppercase tracking-widest text-soft-peach">
               03 // Capabilities
             </span>
@@ -190,16 +206,29 @@ export default function TechStack() {
               My digital toolkit.
             </h2>
           </div>
-          <p className="font-body text-body-sm text-muted-dark text-pretty lg:col-span-5 lg:text-body-lg">
+          <p data-scroll-item className="font-body text-body-sm text-muted-dark text-pretty lg:col-span-5 lg:text-body-lg">
             Technologies I use to turn ideas into functional digital
             experiences.
           </p>
-        </div>
+        </ScrollAnimation>
       </div>
 
       <div className="flex flex-col gap-3.5 lg:gap-5">
-        <MarqueeRow technologies={frontendTechnologies} direction="left" />
-        <MarqueeRow technologies={backendTechnologies} direction="right" />
+        <ScrollAnimation
+          as="div"
+          from={marqueeFromLeft}
+          to={marqueeTo}
+        >
+          <MarqueeRow technologies={frontendTechnologies} direction="left" />
+        </ScrollAnimation>
+        <ScrollAnimation
+          as="div"
+          from={marqueeFromRight}
+          to={marqueeTo}
+          delay={0.14}
+        >
+          <MarqueeRow technologies={backendTechnologies} direction="right" />
+        </ScrollAnimation>
       </div>
     </section>
   );

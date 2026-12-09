@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 const revealVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.14 },
   },
 };
 
@@ -14,7 +14,7 @@ export default function Reveal({ children, ...props }) {
     <motion.div
       initial={shouldReduceMotion ? false : "hidden"}
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.2 }}
       variants={revealVariants}
       {...props}
     >

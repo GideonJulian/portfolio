@@ -5,10 +5,14 @@ export default function FadeIn({ children, delay = 0, ...props }) {
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 36 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 1,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       {...props}
     >
       {children}

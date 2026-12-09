@@ -4,6 +4,7 @@ import ScrollAnimation from "../animations/ScrollAnimation";
 function ProjectImage({ project, aspect = "aspect-[16/10]", className = "" }) {
   return (
     <div
+      data-scroll-item
       className={`theme-border theme-surface-alt overflow-hidden rounded-xl border border-warm-border bg-ivory-surface ${className}`}
     >
       <img
@@ -72,13 +73,14 @@ export default function ProjectCard({ project }) {
     return (
       <ScrollAnimation
         as="article"
+        stagger={0.14}
         className="group relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
       >
         <ProjectImage
           project={project}
           className="relative lg:col-start-1 lg:col-end-9 lg:row-start-1"
         />
-        <div className="theme-border theme-surface-alt relative z-10 flex flex-col gap-5 rounded-xl border border-warm-border bg-ivory-surface p-7 md:p-9 lg:col-start-8 lg:col-end-13 lg:row-start-1">
+        <div data-scroll-item className="theme-border theme-surface-alt relative z-10 flex flex-col gap-5 rounded-xl border border-warm-border bg-ivory-surface p-7 md:p-9 lg:col-start-8 lg:col-end-13 lg:row-start-1">
           <ProjectInformation project={project} />
         </div>
       </ScrollAnimation>
@@ -89,9 +91,10 @@ export default function ProjectCard({ project }) {
     return (
       <ScrollAnimation
         as="article"
+        stagger={0.14}
         className="group flex flex-col gap-8"
       >
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+        <div data-scroll-item className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
           <div className="flex flex-col gap-2 lg:col-span-6">
             <div className="flex items-center gap-4">
               <span className="font-display text-headline-md text-orange-deep">
@@ -158,6 +161,7 @@ export default function ProjectCard({ project }) {
   );
   const information = (
     <div
+      data-scroll-item
       className={
         project.layout === "text-first-wide-image"
           ? "flex flex-col gap-5 lg:col-span-5"
@@ -171,6 +175,7 @@ export default function ProjectCard({ project }) {
   return (
     <ScrollAnimation
       as="article"
+      stagger={0.14}
       className="group grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
     >
       {project.layout === "image-first" ? (

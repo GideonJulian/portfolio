@@ -5,11 +5,12 @@ export default function About() {
     <ScrollAnimation
       as="section"
       id="about"
+      stagger={0.14}
       className="theme-surface-alt theme-border border-t border-warm-border bg-ivory-surface py-14 text-near-black md:py-28"
     >
       <div className="mx-auto max-w-[1360px] px-5 md:px-10">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col gap-6 lg:col-span-5 lg:gap-10">
+          <div data-scroll-item className="flex flex-col gap-6 lg:col-span-5 lg:gap-10">
             <div className="flex flex-col gap-4">
               <span className="font-label text-label-sm uppercase tracking-widest text-orange-deep">
                 01 // About
@@ -83,7 +84,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="theme-muted flex flex-col gap-6 text-muted-light lg:col-span-7 lg:gap-8 lg:pt-8">
+          <div data-scroll-item className="theme-muted flex flex-col gap-6 text-muted-light lg:col-span-7 lg:gap-8 lg:pt-8">
             <p className="font-headline text-headline-lg-mobile text-near-black theme-ink text-pretty md:text-headline-md">
               I started programming at 15 out of curiosity for how design and{" "}
               <span className="lg:hidden">code</span>
