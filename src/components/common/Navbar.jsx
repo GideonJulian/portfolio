@@ -55,7 +55,7 @@ export default function Navbar() {
             W
           </span>
           <span className="font-display text-body-md font-bold tracking-tight text-near-black theme-ink md:text-headline-lg-mobile">
-            WebCoderX
+            WebCoder
           </span>
         </a>
 
