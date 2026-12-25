@@ -1,10 +1,16 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { FaTiktok } from "react-icons/fa6";
 import Button from "../common/Button";
 
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/GideonJulian/" },
   { label: "LinkedIn", href: "https://linkedin.com/in/gideon-chinonso" },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@webcoder7",
+    Icon: FaTiktok,
+  },
 ];
 
 function entranceProps(shouldReduceMotion, delay, distance = 18) {
@@ -175,22 +181,28 @@ export default function Hero() {
               aria-label="Social links"
               className="flex items-center gap-5 font-label text-label-sm text-near-black theme-ink lg:gap-6 lg:text-label-md"
             >
-              {socialLinks.map((item) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  {...entranceProps(
-                    shouldReduceMotion,
-                    item.label === "GitHub" ? 0.98 : 1.08,
-                    10,
-                  )}
-                  className="nav-link transition-colors hover:text-orange-deep"
-                >
-                  {item.label}
-                </motion.a>
-              ))}
+              {socialLinks.map((item, index) => {
+                const Icon = item.Icon;
+
+                return (
+                  <motion.a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    {...entranceProps(
+                      shouldReduceMotion,
+                      0.98 + index * 0.1,
+                      10,
+                    )}
+                    className="nav-link inline-flex items-center gap-1.5 transition-colors hover:text-orange-deep"
+                  >
+                    {Icon ? <Icon aria-hidden="true" size={14} /> : null}
+                    <span>{item.label}</span>
+                  </motion.a>
+                );
+              })}
             </nav>
             <motion.a
               {...entranceProps(shouldReduceMotion, 1.18, 10)}

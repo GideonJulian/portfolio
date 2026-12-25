@@ -1,10 +1,16 @@
 import Button from "../common/Button";
 import ScrollAnimation from "../animations/ScrollAnimation";
+import { FaTiktok } from "react-icons/fa6";
 
 const email = "gideonchinonso77@gmail.com";
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/GideonJulian/" },
   { label: "LinkedIn", href: "https://linkedin.com/in/gideon-chinonso" },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@webcoder7",
+    Icon: FaTiktok,
+  },
 ];
 
 export default function Contact() {
@@ -100,15 +106,17 @@ export default function Contact() {
             data-scroll-item
             className="col-span-2 flex items-center gap-6 pt-2 font-label text-label-md text-muted-dark lg:col-span-8 lg:row-start-5 lg:gap-8 lg:pt-4"
           >
-            {socialLinks.map((item) => (
+            {socialLinks.map(({ label, href, Icon }) => (
               <a
-                key={item.label}
-                href={item.href}
+                key={label}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="nav-link transition-colors hover:text-warm-ivory"
+                aria-label={label}
+                className="nav-link inline-flex items-center gap-1.5 transition-colors hover:text-warm-ivory"
               >
-                {item.label}
+                {Icon ? <Icon aria-hidden="true" size={14} /> : null}
+                <span>{label}</span>
               </a>
             ))}
           </nav>

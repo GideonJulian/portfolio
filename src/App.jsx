@@ -2,11 +2,9 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "./pages/Home";
 import Layouts from "./Layouts/Layouts";
 import ProjectDetails from "./pages/projects/ProjectDetails";
-import Afrophuket from "./pages/projects/Afrophuket";
-import LuckyWho from "./pages/projects/LuckyWho";
-import Sellza from "./pages/projects/Sellza";
-import Veyra from "./pages/projects/Veyra";
-import AlphaSync from "./pages/projects/AlphaSync";
+import Phollo from "./pages/projects/Phollo";
+import TrackR from "./pages/projects/TrackR";
+import XlarAI from "./pages/projects/XlarAI";
 import NotFound from "./pages/NotFound";
 
 const route = createBrowserRouter([
@@ -25,24 +23,16 @@ const route = createBrowserRouter([
     element: <ProjectDetails />,
     children: [
       {
-        path: "afrophuket",
-        element: <Afrophuket />,
+        path: "phollo",
+        element: <Phollo />,
       },
       {
-        path: "luckywho",
-        element: <LuckyWho />,
+        path: "trackr",
+        element: <TrackR />,
       },
       {
-        path: "sellza",
-        element: <Sellza />,
-      },
-      {
-        path: "veyra",
-        element: <Veyra />,
-      },
-      {
-        path: "alphasync",
-        element: <AlphaSync />,
+        path: "xlar-ai",
+        element: <XlarAI />,
       },
     ],
   },

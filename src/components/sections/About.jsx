@@ -93,9 +93,8 @@ export default function About() {
             </p>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <p className="font-body text-body-md text-pretty">
-                Over the past three years, I&apos;ve focused on building digital
-                products with clean interfaces, thoughtful interactions, and
-                reliable frontend and fullstack architecture.
+                I build digital products and share tech content about coding,
+                web development, gadgets, software, and practical tech tips.
               </p>
               <p className="hidden font-body text-body-md text-pretty lg:block">
                 I enjoy solving practical product problems, collaborating

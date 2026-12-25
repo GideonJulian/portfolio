@@ -1,8 +1,7 @@
 # Gideon Chinonso Portfolio
 
 An existing React portfolio built with Vite. Its current home page is preserved
-while routing and reusable animation infrastructure are prepared for future
-section-by-section updates.
+with reusable routing and animation infrastructure for its project pages.
 
 ## Development
 
@@ -17,12 +16,14 @@ the JavaScript and JSX.
 ## Routes
 
 - `/` — existing portfolio
-- `/projects/afrophuket`
-- `/projects/luckywho`
-- `/projects/sellza`
-- `/projects/veyra`
-- `/projects/alphasync`
+- `/projects/phollo`
+- `/projects/trackr`
+- `/projects/xlar-ai`
 
-Project detail pages are intentionally empty until their content is provided.
+Project detail routes share a reusable case-study layout. Project copy and
+screenshots live in `src/data/projects.js` and `public/project-assets/`.
+Missing role, technology, challenge, or outcome details are called out on the
+page instead of being fabricated.
+
 `vercel.json` rewrites client-side routes to the Vite entry point so direct
 navigation and refreshes work on Vercel.

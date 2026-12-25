@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 const navigation = [
   { label: "Work", href: "#work" },
@@ -18,10 +19,12 @@ const mobileNavigation = [
 ];
 
 export default function Navbar() {
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [themeInverted, setThemeInverted] = useState(false);
   const menuButtonRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+  const homePrefix = pathname === "/" ? "" : "/";
 
   function toggleTheme() {
     const nextTheme = !themeInverted;
@@ -47,7 +50,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-2 px-5 md:h-20 md:gap-6 md:px-10">
         <a
-          href="#hero"
+          href={`${homePrefix}#hero`}
           className="group inline-flex shrink-0 items-center gap-2.5"
           onClick={closeMenu}
         >
@@ -66,7 +69,7 @@ export default function Navbar() {
           {navigation.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={`${homePrefix}${item.href}`}
               className="nav-link font-label text-label-lg text-near-black theme-ink transition-colors duration-state-change hover:text-orange-deep"
             >
               {item.label}
@@ -90,7 +93,7 @@ export default function Navbar() {
           </button>
 
           <a
-            href="#contact"
+            href={`${homePrefix}#contact`}
             onClick={closeMenu}
             className="inline-flex items-center gap-1 rounded-full bg-orange-accent px-3.5 py-2 font-label text-label-sm text-near-black transition-colors duration-state-change hover:bg-near-black hover:text-warm-ivory md:gap-2 md:px-5 md:py-2.5 md:text-label-lg"
           >
@@ -130,7 +133,7 @@ export default function Navbar() {
               {mobileNavigation.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={`${homePrefix}${item.href}`}
                   onClick={closeMenu}
                   className="nav-link w-fit py-1 font-display text-headline-lg-mobile text-near-black theme-ink"
                 >
