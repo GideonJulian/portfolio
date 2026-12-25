@@ -23,7 +23,7 @@ export const projects = [
     image: "/project-assets/phollo-home.png",
     imageAlt: "Phollo copy-trading product landing page",
     layout: "overlap",
-    live: "https://phollo.vercel.app/",
+    live: "https://phollo.app/",
     gallery: [
       {
         src: "/project-assets/phollo-home.png",
